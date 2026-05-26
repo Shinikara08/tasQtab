@@ -89,7 +89,7 @@ Full release history is in [`subtask_delete_sync/github_release.md`](./subtask_d
 
 ## License
 
-Not yet declared. Treat as private until a license is added.
+MIT — see [LICENSE](./LICENSE). Use it, modify it, ship it, just keep the copyright notice.
 
 ---
 
