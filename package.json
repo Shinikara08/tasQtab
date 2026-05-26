@@ -1,0 +1,54 @@
+{
+  "name": "tasqtab",
+  "productName": "TasQ Tab",
+  "version": "1.39.0",
+  "description": "TasQ Tab — Personal Task Manager Widget",
+  "main": "main.js",
+  "scripts": {
+    "start": "node start.js",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.boughtnex.tasqtab",
+    "productName": "TasQ Tab",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "start.js",
+      "index.html",
+      "style.css",
+      "assets/**/*",
+      "package.json",
+      "!**/{*.md,*.log,_parser-test.js,electron.out.log,electron.err.log}",
+      "!assets/embed-helper.cs"
+    ],
+    "asarUnpack": [
+      "assets/embed-helper.exe"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "assets/logo.png",
+      "artifactName": "TasQ-Tab-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TasQ Tab",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  }
+}

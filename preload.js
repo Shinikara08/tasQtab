@@ -1,0 +1,43 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('api', {
+  readTasks: () => ipcRenderer.invoke('tasks:read'),
+  writeTasks: (data) => ipcRenderer.invoke('tasks:write', data),
+  readImportedEvents: () => ipcRenderer.invoke('importedEvents:read'),
+  writeImportedEvents: (data) => ipcRenderer.invoke('importedEvents:write', data),
+  readConfig: () => ipcRenderer.invoke('config:read'),
+  writeConfig: (patch) => ipcRenderer.invoke('config:write', patch),
+  openExternal: (url) => ipcRenderer.invoke('shell:open', url),
+  hideWindow: () => ipcRenderer.invoke('window:hide'),
+  minimizeWindow: () => ipcRenderer.invoke('window:minimize'),
+  setLocked: (locked) => ipcRenderer.invoke('window:setLocked', locked),
+  embedFind: (title) => ipcRenderer.invoke('embed:find', title),
+  embedAttach: (payload) => ipcRenderer.invoke('embed:attach', payload),
+  embedMove: (payload) => ipcRenderer.invoke('embed:move', payload),
+  embedFocus: () => ipcRenderer.invoke('embed:focus'),
+  embedDetach: () => ipcRenderer.invoke('embed:detach'),
+  embedStatus: () => ipcRenderer.invoke('embed:status'),
+  clickupTeams: (token) => ipcRenderer.invoke('clickup:teams', { token }),
+  clickupStart: (token, teamId, taskId) => ipcRenderer.invoke('clickup:start', { token, teamId, taskId }),
+  clickupStop: (token, teamId) => ipcRenderer.invoke('clickup:stop', { token, teamId }),
+  clickupCurrent: (token, teamId) => ipcRenderer.invoke('clickup:current', { token, teamId }),
+  clickupCreateEntry: (token, teamId, payload) => ipcRenderer.invoke('clickup:createEntry', { token, teamId, ...payload }),
+  clickupUpdateStatus: (token, taskId, status) => ipcRenderer.invoke('clickup:updateStatus', { token, taskId, status }),
+  clickupDiagnoseRealtime: (token, teamId, taskId) => ipcRenderer.invoke('clickup:diagnoseRealtime', { token, teamId, taskId }),
+  clickupSchedulingStart: (token, teamId, taskId) => ipcRenderer.invoke('clickup:schedulingStart', { token, teamId, taskId }),
+  clickupSchedulingStop: (token, teamId) => ipcRenderer.invoke('clickup:schedulingStop', { token, teamId }),
+  clickupTask: (token, taskId) => ipcRenderer.invoke('clickup:task', { token, taskId }),
+  clickupUser: (token) => ipcRenderer.invoke('clickup:user', { token }),
+  clickupFilteredTasks: (token, teamId, opts) => ipcRenderer.invoke('clickup:filteredTasks', { token, teamId, ...(opts || {}) }),
+  clickupRecentEntries: (token, teamId, days) => ipcRenderer.invoke('clickup:recentEntries', { token, teamId, days }),
+  fetchUrl: (url) => ipcRenderer.invoke('url:fetch', url),
+  gcalStartAuth: (clientId, clientSecret) => ipcRenderer.invoke('gcal:startAuth', { clientId, clientSecret }),
+  gcalRefresh: (clientId, clientSecret, refreshToken) => ipcRenderer.invoke('gcal:refresh', { clientId, clientSecret, refreshToken }),
+  gcalListEvents: (accessToken, hours) => ipcRenderer.invoke('gcal:listEvents', { accessToken, hours }),
+  gmailStartAuth: (clientId, clientSecret) => ipcRenderer.invoke('gmail:startAuth', { clientId, clientSecret }),
+  gmailRefresh: (clientId, clientSecret, refreshToken) => ipcRenderer.invoke('gmail:refresh', { clientId, clientSecret, refreshToken }),
+  gmailListMessages: (accessToken, query, maxResults) => ipcRenderer.invoke('gmail:listMessages', { accessToken, query, maxResults }),
+  onTasksChanged: (callback) => {
+    ipcRenderer.on('tasks-file-changed', () => callback());
+  }
+});

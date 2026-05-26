@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output (installers go to GitHub Releases, not the repo)
+dist/
+
+# Runtime user data — these live in %APPDATA%/TasqTab/ when installed,
+# but in dev mode they sit at the repo root. Never commit.
+tasks.json
+imported_events.json
+config.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs
+*.log
+electron.out.log
+electron.err.log
+
+# Personal task briefs that shouldn't ship publicly
+BIOS_Unshipped_Orders_Alert_Task.md

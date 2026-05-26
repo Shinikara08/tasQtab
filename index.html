@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>TasQ Tab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="drag-region">
+      <div class="brand">
+        <img src="assets/logo.png" alt="" class="brand-logo" />
+        <span class="brand-name">Tas<span class="brand-q">Q</span> Tab</span>
+      </div>
+      <div class="header-meta">
+        <span id="active-indicator" class="active-indicator hidden">
+          <span class="pulse"></span>
+          <span id="active-task-name">—</span>
+        </span>
+        <button id="jq-btn" class="icon-btn jq-btn no-drag" title="Visit QoreX — jeffreyquemuel.cloud/qorex">QoreX</button>
+        <button id="lock-btn" class="icon-btn no-drag" title="Lock widget position &amp; size">🔓</button>
+        <button id="settings-btn" class="icon-btn no-drag" title="Settings (ClickUp integration)">⚙</button>
+        <button id="import-btn" class="icon-btn no-drag" title="Import tasks (.md / .txt file or URL)">+</button>
+        <button id="archive-btn" class="icon-btn no-drag" title="View archived tasks">
+          <span class="archive-glyph">🗑</span><span id="archive-count" class="archive-count hidden">0</span>
+        </button>
+        <button id="minimize-btn" class="icon-btn no-drag" title="Minimize widget">−</button>
+        <button id="hide-btn" class="icon-btn no-drag" title="Hide widget">×</button>
+      </div>
+    </header>
+
+    <section id="clocks-panel" class="clocks-panel">
+      <input id="tz-filter" class="tz-filter no-drag" type="text" placeholder="Filter timezones — city or region" />
+      <div class="clocks-row">
+        <div class="clocks-grid">
+          <div class="clock-slot" data-slot="0">
+            <div class="clock-time">--:--</div>
+            <div class="clock-label">—</div>
+            <select class="clock-tz no-drag" data-slot="0" title="Pick timezone"></select>
+          </div>
+          <div class="clock-slot" data-slot="1">
+            <div class="clock-time">--:--</div>
+            <div class="clock-label">—</div>
+            <select class="clock-tz no-drag" data-slot="1" title="Pick timezone"></select>
+          </div>
+          <div class="clock-slot" data-slot="2">
+            <div class="clock-time">--:--</div>
+            <div class="clock-label">—</div>
+            <select class="clock-tz no-drag" data-slot="2" title="Pick timezone"></select>
+          </div>
+          <div class="clock-slot" data-slot="3">
+            <div class="clock-time">--:--</div>
+            <div class="clock-label">—</div>
+            <select class="clock-tz no-drag" data-slot="3" title="Pick timezone"></select>
+          </div>
+        </div>
+        <button id="clocks-save" class="clocks-save no-drag" title="Save clocks">💾</button>
+      </div>
+    </section>
+
+    <main id="task-list">
+      <div class="empty-state">Loading tasks…</div>
+    </main>
+
+    <section id="embed-panel" class="embed-panel">
+      <div class="embed-controls">
+        <input id="embed-input" class="embed-input no-drag" type="text" placeholder="Window title (e.g. Hubstaff)" />
+        <button id="embed-find" class="embed-btn no-drag" title="Find &amp; embed window">Embed</button>
+        <button id="embed-detach" class="embed-btn embed-detach no-drag" title="Detach embedded window" disabled>Detach</button>
+      </div>
+      <div id="embed-area" class="embed-area">
+        <div id="embed-resize-handle-top" class="embed-resize-handle embed-resize-handle-top no-drag" title="Drag top edge to resize (sensitivity 75%)"></div>
+        <textarea
+          id="embed-notepad"
+          class="embed-notepad no-drag"
+          placeholder="Quick notes — auto-saved. Or paste a window title above and click Embed to dock another app here."
+          spellcheck="false"></textarea>
+        <div id="embed-resize-handle" class="embed-resize-handle embed-resize-handle-bottom no-drag" title="Drag bottom edge to resize (sensitivity 75%)"></div>
+      </div>
+      <div id="embed-status" class="embed-status"></div>
+    </section>
+
+    <section id="gmail-panel" class="gmail-panel">
+      <div class="gmail-header">
+        <span class="gmail-title">📧 Gmail</span>
+        <div class="gmail-actions">
+          <span id="gmail-status" class="gmail-status">Not connected</span>
+          <button id="gmail-refresh-btn" class="gmail-icon-btn no-drag" title="Refresh inbox">↻</button>
+          <button id="gmail-collapse-btn" class="gmail-icon-btn panel-collapse-btn no-drag" title="Collapse Gmail panel" data-collapse-target="gmail-panel">−</button>
+        </div>
+      </div>
+      <div id="gmail-list" class="gmail-list panel-body">
+        <div class="gmail-empty">Configure Gmail in ⚙ Settings to see recent inbox.</div>
+      </div>
+    </section>
+
+    <section id="gcal-panel" class="gcal-panel">
+      <div class="gcal-header">
+        <span class="gcal-title">📅 Calendar</span>
+        <div class="gcal-actions">
+          <span id="gcal-status" class="gcal-status">Not connected</span>
+          <button id="gcal-import-btn" class="gcal-icon-btn no-drag" title="Import .ics file (calendar invite)">📥</button>
+          <button id="gcal-refresh-btn" class="gcal-icon-btn no-drag" title="Refresh events">↻</button>
+          <button id="gcal-collapse-btn" class="gcal-icon-btn panel-collapse-btn no-drag" title="Collapse Calendar panel" data-collapse-target="gcal-panel">−</button>
+        </div>
+      </div>
+      <div class="gcal-list-wrap panel-body">
+        <div id="gcal-list" class="gcal-list">
+          <div class="gcal-empty">Configure Google Calendar in ⚙ Settings to see upcoming events.</div>
+        </div>
+        <button id="gcal-scroll-arrow" class="gcal-scroll-arrow no-drag" title="Scroll for more events" type="button">▼</button>
+      </div>
+    </section>
+
+    <footer>
+      <span id="footer-status">Ready</span>
+      <span class="footer-cu-group">
+        <button id="cu-refresh-btn" class="cu-refresh-btn no-drag" title="Refresh task statuses + running timer from ClickUp">↻</button>
+        <span id="cu-status-pill" class="cu-status-pill off" title="ClickUp not configured">ClickUp ⚪</span>
+      </span>
+    </footer>
+  </div>
+
+  <input type="file" id="md-file-input" accept=".md,.markdown,.txt,text/markdown" style="display:none" />
+  <input type="file" id="ics-file-input" accept=".ics,text/calendar" style="display:none" />
+
+
+  <!-- Import modal: lets the user pick between file upload or URL paste -->
+  <div id="import-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Import Task</h3>
+        <button class="modal-close" data-close="import-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <label>From URL</label>
+        <small class="modal-hint">Paste a ClickUp task URL or any link to a .md file (GitHub raw, etc.)</small>
+        <div class="modal-row">
+          <input id="import-url" type="text" placeholder="https://app.clickup.com/t/abc123 or https://…/brief.md" />
+          <button id="import-url-btn" class="btn-primary">Import</button>
+        </div>
+
+        <div class="modal-divider">— or —</div>
+
+        <label>From file</label>
+        <small class="modal-hint">Accepts .md, .markdown or .txt</small>
+        <button id="import-file-btn" class="btn-secondary">Choose .md or .txt file…</button>
+
+        <div class="modal-divider">— or —</div>
+
+        <label>Create manually</label>
+        <small class="modal-hint">Add a task directly — no file or URL needed.</small>
+        <button id="import-manual-btn" class="btn-secondary">+ New task</button>
+
+        <div id="manual-form" class="manual-form hidden">
+          <input id="manual-title" type="text" placeholder="Task title (required)" autocomplete="off" />
+          <input id="manual-client" type="text" placeholder="Client (optional)" autocomplete="off" />
+          <input id="manual-due-date" type="date" />
+
+          <label class="manual-label">Subtasks</label>
+          <div id="manual-subtasks-list">
+            <div class="manual-subtask-row">
+              <input type="text" class="manual-subtask-input" placeholder="Subtask 1" autocomplete="off" />
+              <button type="button" class="manual-subtask-remove" title="Remove subtask">×</button>
+            </div>
+          </div>
+          <button id="manual-add-subtask-btn" type="button" class="btn-secondary manual-add-btn">+ Add subtask</button>
+
+          <div class="manual-actions">
+            <button id="manual-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+            <button id="manual-create-btn" type="button" class="btn-primary">Create task</button>
+          </div>
+        </div>
+
+        <div id="import-status" class="modal-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings modal: ClickUp integration credentials -->
+  <div id="settings-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ClickUp Integration</h3>
+        <button class="modal-close" data-close="settings-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <label>Personal API Token</label>
+        <small class="modal-hint">Generate at <a href="#" id="clickup-apps-link">clickup.com → Settings → Apps → API Token</a></small>
+        <input id="clickup-token" type="password" placeholder="pk_xxxxxxxxxx" />
+
+        <label>Team / Workspace</label>
+        <div class="modal-row">
+          <select id="clickup-team-select"><option value="">— paste token + click Detect —</option></select>
+          <button id="clickup-detect-btn" class="btn-secondary">Detect</button>
+        </div>
+
+        <div id="settings-status" class="modal-status"></div>
+
+        <div class="modal-section-divider"></div>
+
+        <h4 class="modal-section-title">📅 Google Calendar</h4>
+        <small class="modal-hint">
+          Create an OAuth Desktop client at <a href="#" id="gcal-console-link">console.cloud.google.com</a> →
+          enable Calendar API → Credentials → Create → Desktop app → paste the client ID + secret below.
+        </small>
+        <label>Client ID</label>
+        <input id="gcal-client-id" type="text" placeholder="…apps.googleusercontent.com" />
+        <label>Client Secret</label>
+        <input id="gcal-client-secret" type="password" placeholder="GOCSPX-…" />
+        <div class="modal-row" style="margin-top: 4px;">
+          <button id="gcal-connect-btn" class="btn-primary" style="flex:1;">Connect Google Calendar</button>
+          <button id="gcal-disconnect-btn" class="btn-danger">Disconnect</button>
+        </div>
+        <div id="gcal-settings-status" class="modal-status"></div>
+
+        <div class="modal-section-divider"></div>
+
+        <h4 class="modal-section-title">📧 Gmail</h4>
+        <small class="modal-hint">
+          Same Google Cloud project as Calendar (or a new one). Enable the
+          <strong>Gmail API</strong> in APIs &amp; Services → Library, then reuse
+          the OAuth Desktop client ID + secret below. Read-only access only.
+        </small>
+        <label>Client ID</label>
+        <input id="gmail-client-id" type="text" placeholder="…apps.googleusercontent.com" />
+        <label>Client Secret</label>
+        <input id="gmail-client-secret" type="password" placeholder="GOCSPX-…" />
+        <div class="modal-row" style="margin-top: 4px;">
+          <button id="gmail-connect-btn" class="btn-primary" style="flex:1;">Connect Gmail</button>
+          <button id="gmail-disconnect-btn" class="btn-danger">Disconnect</button>
+        </div>
+        <div id="gmail-settings-status" class="modal-status"></div>
+
+        <div class="modal-section-divider"></div>
+
+        <h4 class="modal-section-title">🔧 Diagnostics</h4>
+        <div class="modal-row" style="margin-top:4px;">
+          <button id="show-sync-log-btn" class="btn-secondary" style="flex:1;">Show sync log (what TasQ sent)</button>
+          <button id="show-recent-entries-btn" class="btn-secondary" style="flex:1;">Show ClickUp recent entries (server)</button>
+        </div>
+        <div id="sync-log-wrapper" style="display:none; position:relative; margin-top:4px;">
+          <button id="copy-sync-log-btn" class="btn-secondary" style="position:absolute; top:6px; right:6px; font-size:10px; padding:3px 8px;">Copy</button>
+          <pre id="sync-log-output" class="sync-log"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="clickup-disconnect-btn" class="btn-danger">Disconnect</button>
+        <button id="clickup-test-btn" class="btn-secondary">Test logging</button>
+        <button id="clickup-diag-btn" class="btn-secondary">Diagnose realtime</button>
+        <button id="clickup-save-btn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-task ClickUp link modal -->
+  <div id="link-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Link to ClickUp</h3>
+        <button class="modal-close" data-close="link-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="link-task-name" class="modal-hint"></p>
+        <label>ClickUp task URL or ID</label>
+        <small class="modal-hint">Paste the full ClickUp URL (e.g. https://app.clickup.com/t/abc123) or just the task ID.</small>
+        <input id="link-input" type="text" placeholder="https://app.clickup.com/t/abc123" />
+        <div id="link-status" class="modal-status"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="link-unlink-btn" class="btn-danger">Unlink</button>
+        <button id="link-save-btn" class="btn-primary">Save link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
